@@ -3,7 +3,7 @@ import portrait from "../assets/brand/otonashi-main.png";
 import battle from "../assets/autumn/battle.webp";
 import party from "../assets/autumn/party.webp";
 import equipment from "../assets/guide/inventory.webp";
-import season from "../assets/autumn/season-character.webp";
+import season from "../assets/first-snow/guild.webp";
 const props = defineProps({ gameUrl: String, discordUrl: String });
 const emit = defineEmits(["zoom"]);
 const features = [
@@ -60,12 +60,12 @@ const features = [
       <div class="home-portrait is-illustration">
         <img
           :src="season"
-          alt="音無恋手持紅色楓葉的秋季插畫，紫白色服裝與柔和秋色背景"
-          width="836"
-          height="941"
+          alt="小音無與音無恋在飄雪的公會迎接旅人"
+          width="900"
+          height="1440"
           fetchpriority="high"
         /><span aria-hidden="true"
-          >音無恋<br /><small>OTONASHI KOI</small></span
+          >星願初雪<br /><small>FIRST SNOW</small></span
         >
       </div>
     </section>
@@ -162,15 +162,15 @@ const features = [
       ><a href="#updates"
         ><img
           :src="season"
-          alt="楓紅漸漸本季主視覺"
-          width="836"
-          height="941"
+          alt="星願初雪公會主視覺"
+          width="900"
+          height="1440"
           loading="lazy"
         />
         <div>
           <span class="eyebrow">SEASON UPDATE</span>
-          <h3>本季更新 · 楓紅漸漸</h3>
-          <p>看看這一季的新玩法與限定收藏。</p>
+          <h3>新季預告 · 星願初雪</h3>
+          <p>查看夥伴繼承、寵物重置與公會委託。</p>
         </div>
         <span class="home-next-arrow" aria-hidden="true">↗</span></a
       >

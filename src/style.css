@@ -3181,3 +3181,10 @@ details p {
     margin-block: 20px 35px;
   }
 }
+
+.snow-portrait { align-self: center; min-width: 0; }
+.snow-portrait img { display: block; width: 100%; height: min(68vh, 660px); object-fit: contain; }
+.snow-hero h1 span { color: #bce5f3; }
+#first-snow-rules .button { margin-top: 2rem; }
+.home-portrait.is-illustration img { object-position: center 43%; }
+@media (max-width: 700px) { .snow-portrait img { height: min(52vh, 430px); } }

@@ -48,6 +48,7 @@ try {
   for (const file of [
     "favicon.svg",
     "season-social.webp",
+    "first-snow-social.jpg",
     "robots.txt",
     "sitemap.xml",
   ]) {

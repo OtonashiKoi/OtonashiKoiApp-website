@@ -19,6 +19,7 @@ import guideQuests from "../assets/guide/quests.webp";
 import guideHandbook from "../assets/guide/handbook.webp";
 import guideLobby from "../assets/guide/lobby.webp";
 import receptionist from "../assets/guide/receptionist.webp";
+import winterGuild from "../assets/first-snow/guild.webp";
 import hero from "../assets/autumn/season-character.webp";
 import battle from "../assets/autumn/battle.webp";
 import party from "../assets/autumn/party.webp";
@@ -58,8 +59,8 @@ function pageForHash(hash) {
   if (homeSections.includes(hash) || !hash) return "home";
   if (["guide", ...basicSections.map((n) => n.id)].includes(hash))
     return "guide";
-  if (["updates", ...updateSections.map((n) => n.id)].includes(hash))
-    return "updates";
+  if (["updates", "first-snow-rules"].includes(hash)) return "updates";
+  if (["autumn-review", ...updateSections.map((n) => n.id)].includes(hash)) return "autumn";
   return "home";
 }
 const activePage = ref(pageForHash(location.hash.slice(1)));
@@ -74,9 +75,10 @@ function syncPage() {
   if (hash !== "main") activePage.value = pageForHash(hash);
   activeChapter.value = basicSections.find((n) => n.id === hash)?.id || null;
   document.title = {
-    home: "音無樂園官方網站｜網頁 RPG・VTuber 音無恋",
+    home: "音無樂園官方網站｜星願初雪",
     guide: "音無樂園｜基礎教學・綁定、裝備、強化與職業指南",
-    updates: "音無樂園｜楓紅漸漸・本季更新",
+    updates: "音無樂園｜星願初雪・新季指南",
+    autumn: "音無樂園｜楓紅漸漸・上季回顧",
   }[activePage.value];
   nextTick(() => {
     const target = hash ? document.getElementById(hash) : null;
@@ -734,8 +736,8 @@ const faqs = [
         ><small>HOW TO PLAY</small>基礎教學</a
       ><a
         href="#updates"
-        :aria-current="activePage === 'updates' ? 'page' : undefined"
-        ><small>SEASON UPDATE</small>本季更新</a
+        :aria-current="['updates', 'autumn'].includes(activePage) ? 'page' : undefined"
+        ><small>SEASON UPDATE</small>新季指南</a
       >
     </nav>
     <a
@@ -754,14 +756,39 @@ const faqs = [
         @zoom="openImage"
       />
     </div>
+    <div class="page-pane" v-show="activePage === 'updates'" data-page="updates">
+      <section id="updates" class="hero snow-hero" aria-labelledby="snow-title">
+        <div class="hero-copy">
+          <p class="eyebrow">新賽季準備中</p>
+          <h1 id="snow-title">星願<span>初雪</span></h1>
+          <p class="hero-subtitle">公會窗外落下第一場雪，<br />小音無和音無恋在這裡等你。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#first-snow-rules">查看換季規則 ↓</a>
+            <a class="button subtle" :href="gameUrl">查看遊戲入口 ↗</a>
+          </div>
+        </div>
+        <div class="snow-portrait"><img :src="winterGuild" alt="暖燈下的小音無與音無恋，身後是飄雪的公會窗景" width="900" height="1440" /></div>
+      </section>
+      <section id="first-snow-rules" class="section season-section">
+        <div class="section-heading"><h2>換季時，我的夥伴會怎樣？</h2></div>
+        <div class="updates-grid">
+          <article><h3>五星保留突破，四星保留角色</h3><p>五星夥伴的碎片與突破階段會帶到下一季。四星保留已取得的角色與已解鎖的外觀，碎片與戰鬥突破歸零。兩種星級的夥伴都從 1 級重新培養，夥伴裝備也會重置。</p></article>
+          <article><h3>金幣召喚</h3><p>單抽 10 萬金幣，十連 100 萬金幣，額外送一抽。金幣與鑽石夥伴池各自累積保底，進度可帶到下一季。</p></article>
+          <article><h3>寵物與圖鑑</h3><p>寵物使用金幣召喚，可抽到 D、C 品階。換季會清空持有的寵物，已登錄的寵物圖鑑會保留。</p></article>
+          <article><h3>公會的初雪委託</h3><p>新季將開放每日、每週與賽季委託。單季累計擊敗 3,000 隻怪物，可領取永久收藏稱號「初雪引星人」。</p></article>
+          <article><h3>30 級雙軌通行證</h3><p>每 250 點升一級。普通軌免費，高級軌用 5 鑽開通，第 10、20、30 級各可領回 1 鑽。</p></article>
+        </div>
+        <a class="button subtle" href="#autumn-review">回顧上季「楓紅漸漸」 →</a>
+      </section>
+    </div>
     <div
       class="page-pane"
-      v-show="activePage === 'updates'"
-      data-page="updates"
+      v-show="activePage === 'autumn'"
+      data-page="autumn"
     >
-      <section id="updates" class="hero" aria-labelledby="hero-title">
+      <section id="autumn-review" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">音無樂園 · 秋季篇章</p>
+          <p class="eyebrow">上季回顧 · 秋季篇章</p>
           <h1 id="hero-title">楓紅<span>漸漸</span></h1>
           <p class="hero-subtitle">
             一起打怪，各自收藏。<br />把這個秋天，走成我們的冒險。
@@ -1195,7 +1222,7 @@ const faqs = [
           <p class="guide-lead">登入、穿裝、強化、轉職與地圖挑戰。</p>
           <div class="hero-actions">
             <a class="button primary" href="#account">從登入開始 ↓</a
-            ><a class="button subtle" href="#updates">查看本季更新 →</a>
+            ><a class="button subtle" href="#updates">查看新季指南 →</a>
           </div>
         </div>
         <div class="guide-host">
@@ -2171,7 +2198,7 @@ const faqs = [
       ><a :href="discordUrl" target="_blank" rel="noopener noreferrer"
         >Discord 社群 ↗</a
       ><a href="#home">首頁</a><a href="#creator">音無恋</a
-      ><a href="#guide">基礎教學</a><a href="#updates">本季更新</a
+      ><a href="#guide">基礎教學</a><a href="#updates">新季指南</a
       ><a href="#faq">常見問題</a>
     </div>
     <p>
