@@ -170,7 +170,7 @@ const features = [
         <div>
           <span class="eyebrow">SEASON UPDATE</span>
           <h3>新季預告 · 星願初雪</h3>
-          <p>查看夥伴繼承、寵物重置與公會委託。</p>
+          <p>查看新手卡包、夥伴繼承與公會委託。</p>
         </div>
         <span class="home-next-arrow" aria-hidden="true">↗</span></a
       >
