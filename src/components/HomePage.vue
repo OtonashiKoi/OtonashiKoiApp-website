@@ -60,7 +60,7 @@ const features = [
       <div class="home-portrait is-illustration">
         <img
           :src="season"
-          alt="小音無與音無恋在飄雪的公會迎接旅人"
+          alt="小音無與音無恋在飄雪的公會門前迎接旅人"
           width="900"
           height="1440"
           fetchpriority="high"

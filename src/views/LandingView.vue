@@ -761,13 +761,13 @@ const faqs = [
         <div class="hero-copy">
           <p class="eyebrow">新賽季準備中</p>
           <h1 id="snow-title">星願<span>初雪</span></h1>
-          <p class="hero-subtitle">公會窗外落下第一場雪，<br />小音無和音無恋在這裡等你。</p>
+          <p class="hero-subtitle">公會前落下第一場雪，<br />小音無和音無恋在這裡等你。</p>
           <div class="hero-actions">
             <a class="button primary" href="#first-snow-rules">查看換季規則 ↓</a>
             <a class="button subtle" :href="gameUrl">查看遊戲入口 ↗</a>
           </div>
         </div>
-        <div class="snow-portrait"><img :src="winterGuild" alt="暖燈下的小音無與音無恋，身後是飄雪的公會窗景" width="900" height="1440" /></div>
+        <div class="snow-portrait"><img :src="winterGuild" alt="小音無與音無恋站在雪夜的公會前，身後的窗戶亮著燈" width="900" height="1440" /></div>
       </section>
       <section id="first-snow-rules" class="section season-section">
         <div class="section-heading"><h2>換季時，我的夥伴會怎樣？</h2></div>
