@@ -19,7 +19,7 @@ import guideQuests from "../assets/guide/quests.webp";
 import guideHandbook from "../assets/guide/handbook.webp";
 import guideLobby from "../assets/guide/lobby.webp";
 import receptionist from "../assets/guide/receptionist.webp";
-import winterGuild from "../assets/first-snow/guild.webp";
+import snowCover from "../assets/first-snow/little-otonashi.webp";
 import hero from "../assets/autumn/season-character.webp";
 import battle from "../assets/autumn/battle.webp";
 import party from "../assets/autumn/party.webp";
@@ -761,13 +761,13 @@ const faqs = [
         <div class="hero-copy">
           <p class="eyebrow">新賽季準備中</p>
           <h1 id="snow-title">星願<span>初雪</span></h1>
-          <p class="hero-subtitle">公會前落下第一場雪，<br />小音無和音無恋在這裡等你。</p>
+          <p class="hero-subtitle">公會前落下第一場雪，<br />小音無捧著星光等你。</p>
           <div class="hero-actions">
             <a class="button primary" href="#first-snow-rules">查看換季規則 ↓</a>
             <a class="button subtle" :href="gameUrl">查看遊戲入口 ↗</a>
           </div>
         </div>
-        <div class="snow-portrait"><img :src="winterGuild" alt="小音無與音無恋站在雪夜的公會前，身後的窗戶亮著燈" width="900" height="1440" /></div>
+        <div class="snow-portrait"><img :src="snowCover" alt="小音無披著紅斗篷，在飄雪的木欄前捧起一顆發光的星星" width="900" height="1440" /></div>
       </section>
       <section id="first-snow-rules" class="section season-section">
         <div class="section-heading"><h2>換季時，我的夥伴會怎樣？</h2></div>

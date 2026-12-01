@@ -3155,11 +3155,11 @@ details p {
   }
 }
 
-/* Homepage illustration keeps the complete composition at every width. */
+/* The homepage frames the portrait vertically on desktop and closer on mobile. */
 .home-portrait.is-illustration {
   height: auto;
-  aspect-ratio: 836 / 941;
-  max-width: 520px;
+  aspect-ratio: 5 / 8;
+  max-width: 385px;
   width: 100%;
   margin: 25px auto 50px;
   align-self: center;
@@ -3178,7 +3178,14 @@ details p {
 }
 @media (max-width: 680px) {
   .home-portrait.is-illustration {
-    margin-block: 20px 35px;
+    order: -1;
+    aspect-ratio: 5 / 4;
+    max-width: 460px;
+    margin-block: 20px 0;
+  }
+  .home-portrait.is-illustration img {
+    object-fit: cover;
+    object-position: center 14%;
   }
 }
 
@@ -3186,5 +3193,4 @@ details p {
 .snow-portrait img { display: block; width: 100%; height: min(68vh, 660px); object-fit: contain; }
 .snow-hero h1 span { color: #bce5f3; }
 #first-snow-rules .button { margin-top: 2rem; }
-.home-portrait.is-illustration img { object-position: center 43%; }
 @media (max-width: 700px) { .snow-portrait img { height: min(52vh, 430px); } }

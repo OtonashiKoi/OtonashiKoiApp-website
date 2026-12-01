@@ -49,6 +49,7 @@ try {
     "favicon.svg",
     "season-social.webp",
     "first-snow-social.jpg",
+    "little-otonashi-first-snow.jpg",
     "robots.txt",
     "sitemap.xml",
   ]) {

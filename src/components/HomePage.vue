@@ -3,7 +3,7 @@ import portrait from "../assets/brand/otonashi-main.png";
 import battle from "../assets/autumn/battle.webp";
 import party from "../assets/autumn/party.webp";
 import equipment from "../assets/guide/inventory.webp";
-import season from "../assets/first-snow/guild.webp";
+import season from "../assets/first-snow/little-otonashi.webp";
 const props = defineProps({ gameUrl: String, discordUrl: String });
 const emit = defineEmits(["zoom"]);
 const features = [
@@ -60,7 +60,7 @@ const features = [
       <div class="home-portrait is-illustration">
         <img
           :src="season"
-          alt="小音無與音無恋在飄雪的公會門前迎接旅人"
+          alt="小音無披著紅斗篷，在飄雪的木欄前捧起一顆發光的星星"
           width="900"
           height="1440"
           fetchpriority="high"
@@ -162,7 +162,7 @@ const features = [
       ><a href="#updates"
         ><img
           :src="season"
-          alt="星願初雪公會主視覺"
+          alt="星願初雪的小音無"
           width="900"
           height="1440"
           loading="lazy"
