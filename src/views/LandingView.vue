@@ -2,6 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import PictureGuide from "../components/PictureGuide.vue";
 import HomePage from "../components/HomePage.vue";
+import guideTutorialFight from "../assets/guide/tutorial-fight.webp";
+import guideTutorialSword from "../assets/guide/tutorial-sword.webp";
 import guideLogin from "../assets/guide/login.webp";
 import guideBag from "../assets/guide/bag.webp";
 import guideEquipment from "../assets/guide/inventory.webp";
@@ -125,26 +127,23 @@ const lessons = {
   },
   getting_started: {
     name: "第一場戰鬥",
-    title: "選地圖，出戰，拿戰利品。",
+    title: "跟著提示，拿到第一把木劍。",
     warning: "",
     steps: [
       {
-        title: "先選討伐地圖",
-        text: "出戰 → 討伐；新手先選村外草叢。",
+        title: "打倒小史",
+        text: "首次創帳會直接進入新手村練習場。點發光的「開始戰鬥」，挑戰一隻 10 HP 的小史。",
+        image: guideTutorialFight,
+      },
+      {
+        title: "在背包裝上木劍",
+        text: "打贏後點發光的「背包」，選中剛掉落的「木製單手劍」，按「裝備」把它拿在手上。",
+        image: guideTutorialSword,
+      },
+      {
+        title: "自己找到出戰地圖",
+        text: "裝上木劍後點「出戰」，選擇「新手村外的草叢」就完成教學。",
         image: guideZones,
-        mark: [12, 11],
-      },
-      {
-        title: "確認怪物再出擊",
-        text: "查看等級與血量，按出擊開始戰鬥。",
-        image: guideZone,
-        mark: [47, 63],
-      },
-      {
-        title: "觀察血量與結果",
-        text: "看攻擊動畫與戰報，再回背包換裝。",
-        image: battle,
-        mark: [42, 58],
       },
     ],
   },
@@ -1379,38 +1378,37 @@ const faqs = [
                 <li>
                   <span>01</span>
                   <div>
-                    <h3>登入，選擇你的角色</h3>
+                    <h3>首次創帳，進入教學戰</h3>
                     <p>
                       打開網頁，以 Discord
-                      授權登入。從角色選擇進入據點，依新手提示確認起步資金與裝備。
+                      授權登入。新帳號會直接來到自己的新手村戰場。
                     </p>
                   </div>
                 </li>
                 <li>
                   <span>02</span>
                   <div>
-                    <h3>到草叢完成第一場戰鬥</h3>
+                    <h3>點發光框，開始戰鬥</h3>
                     <p>
-                      從「出戰」選擇新手村外的草叢。選好可用的攻擊方式後出戰，觀察生命、傷害與戰報。
+                      看完說明後，按發光的戰鬥按鈕。擊敗 10 HP 的小史即可獲得一把木劍。
                     </p>
                   </div>
                 </li>
                 <li>
                   <span>03</span>
                   <div>
-                    <h3>把戰利品穿到身上</h3>
+                    <h3>到背包裝上木劍</h3>
                     <p>
-                      回到背包，比較武器與防具。不要只堆傷害：生命與防禦會決定你能否安全前往下一區。
+                      在背包選中剛掉落的「木製單手劍」，按「裝備」，確認木劍出現在武器欄。
                     </p>
                   </div>
                 </li>
                 <li>
                   <span>04</span>
                   <div>
-                    <h3>配點、轉職，找到日常目標</h3>
+                    <h3>前往出戰，選擇新手村</h3>
                     <p>
-                      每次升等獲得 1 點隨機屬性與 1
-                      點自選點數。查看任務、完成每日與試煉，再逐步挑戰適合等級的地圖。
+                      跟著提示前往出戰，點選「新手村外的草叢」後，教學就完成了。
                     </p>
                   </div>
                 </li>
