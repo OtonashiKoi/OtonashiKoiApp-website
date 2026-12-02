@@ -61,7 +61,7 @@ function pageForHash(hash) {
   if (homeSections.includes(hash) || !hash) return "home";
   if (["guide", ...basicSections.map((n) => n.id)].includes(hash))
     return "guide";
-  if (["updates", "first-snow-rules"].includes(hash)) return "updates";
+  if (["updates", "first-snow-rules", "first-snow-pass"].includes(hash)) return "updates";
   if (["autumn-review", ...updateSections.map((n) => n.id)].includes(hash)) return "autumn";
   return "home";
 }
@@ -783,7 +783,14 @@ const faqs = [
           </article>
           <article><h3>寵物與圖鑑</h3><p>寵物使用金幣召喚，可抽到 D、C 品階。換季會清空持有的寵物，已登錄的寵物圖鑑會保留。</p></article>
           <article><h3>公會的初雪委託</h3><p>新季將開放每日、每週與賽季委託。單季累計擊敗 3,000 隻怪物，可領取永久收藏稱號「初雪引星人」。</p></article>
-          <article><h3>30 級雙軌通行證</h3><p>每 250 點升一級。普通軌免費，高級軌用 5 鑽開通，第 10、20、30 級各可領回 1 鑽。</p></article>
+          <article id="first-snow-pass">
+            <h3>初雪通行證與專池抽券</h3>
+            <p>每 250 點升一級，最高 30 級。達到下列等級，即可在通行證領取對應卡池的抽券，每級一張。</p>
+            <p><strong>普通軌 · 單抽券</strong><br />5 級新手卡包、15 級寵物、25 級夥伴。</p>
+            <p><strong>進階軌 · 十連券</strong><br />10 級新手卡包、20 級寵物、30 級夥伴。進階軌用 5 鑽開通，這三級另各領回 1 鑽。</p>
+            <p>到「星願召喚」選券面指定的金幣卡池，用一張券即可單抽或十連。十連沿用原池 10＋1 規則，一次共 11 抽。</p>
+            <p>請在初雪賽季開放期間領獎並用完抽券。休季後停止領取與兌換，未用的券會隨換季重置。</p>
+          </article>
         </div>
         <a class="button subtle" href="#autumn-review">回顧上季「楓紅漸漸」 →</a>
       </section>
@@ -2132,14 +2139,12 @@ const faqs = [
                   <span class="eyebrow">SEASON PASS</span>
                   <h3>30 級賽季通行證</h3>
                   <p>
-                    打怪與副本推進通行證點數，每 1,000 點提升一級，上限 30
-                    級。免費軌可直接累積與領取；高級軌需 5
-                    鑽石開通，獎勵包含金幣、寶石與養成補給。
+                    每 250 點提升一級，最高 30 級。普通軌免費，進階軌用 5 鑽開通。獎勵包含金幣、寶石與養成補給。
                   </p>
                   <p class="town-detail">
-                    通行證也提供 S
-                    階強化寶石獎勵。通行證等級與角色等級分開計算，開通高級軌不會直接增加等級；實際獎勵可在遊戲內逐級預覽。
+                    通行證也提供 S 階強化寶石。通行證等級與角色等級分開計算，開通進階軌時沿用已累積的通行證等級。初雪賽季的專池抽券請在當季領取並使用。
                   </p>
+                  <a href="#first-snow-pass">查看初雪抽券的等級與卡池 →</a>
                 </article>
               </div>
             </div>

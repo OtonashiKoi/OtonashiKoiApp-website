@@ -324,6 +324,14 @@ section[id] {
   border-top: 1px solid #b28f574d;
   padding-top: 22px;
 }
+#first-snow-pass {
+  grid-column: span 3;
+}
+@media (max-width: 980px) {
+  #first-snow-pass {
+    grid-column: 1 / -1;
+  }
+}
 .chapter-number {
   display: block;
   color: #98724d;
