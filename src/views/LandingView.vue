@@ -61,7 +61,7 @@ function pageForHash(hash) {
   if (homeSections.includes(hash) || !hash) return "home";
   if (["guide", ...basicSections.map((n) => n.id)].includes(hash))
     return "guide";
-  if (["updates", "first-snow-rules", "first-snow-pass"].includes(hash)) return "updates";
+  if (["updates", "first-snow-rules", "first-snow-pass", "christmas-maidens"].includes(hash)) return "updates";
   if (["autumn-review", ...updateSections.map((n) => n.id)].includes(hash)) return "autumn";
   return "home";
 }
@@ -771,6 +771,15 @@ const faqs = [
           </div>
         </div>
         <div class="snow-portrait"><img :src="snowCover" alt="小音無披著紅斗篷，在飄雪的木欄前捧起一顆發光的星星" width="900" height="1440" /></div>
+      </section>
+      <section id="christmas-maidens" class="section season-section">
+        <div class="section-heading"><h2>聖誕世界王・偷走禮物的大小姐</h2>
+          <p>12 月 2 日更新。登入後到「戰鬥 → 活動」挑戰，入場至台灣時間 12 月 31 日 23:59。一般玩家依賽季公告開放登入。</p></div>
+        <div class="updates-grid">
+          <article><h3>初階・偷禮千金</h3><p>Lv.10 免費挑戰。24,000 HP，半血後再交手時，她會掀開禮盒提高攻擊力。可掉落聖夜絨帽與踏雪短靴，擊敗後 15 分鐘重生。</p></article>
+          <article><h3>高階・午夜鈴姬</h3><p>Lv.40 起，每次 1,500 金幣。分頭擊破王冠、披風和銀鈴，合計 160 萬 HP。第三聲鐘響後，她攻勢更強，防禦也露出空隙。可掉落薔薇小王冠與午夜鐘紋披風，擊敗後 30 分鐘重生。</p></article>
+          <article><h3>把戰利品包成禮物</h3><p>兩階都能取得冬青緞帶與銀鈴碎片。在鍊金工房投入緞帶 ×3、碎片 ×2 及 100 金幣，可製成一個封印的聖誕禮物箱。禮物箱可先存進背包，開箱效果待公布。</p></article>
+        </div>
       </section>
       <section id="first-snow-rules" class="section season-section">
         <div class="section-heading"><h2>換季時，我的夥伴會怎樣？</h2></div>
