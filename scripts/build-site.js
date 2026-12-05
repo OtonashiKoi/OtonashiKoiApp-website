@@ -51,6 +51,7 @@ try {
     "first-snow-social.jpg",
     "little-otonashi-first-snow.jpg",
     "little-otonashi-centered.jpg",
+    "first-snow-starwish-cover.png",
     "robots.txt",
     "sitemap.xml",
   ]) {
