@@ -3,6 +3,7 @@ import { computed } from "vue";
 const props = defineProps({ lesson: { type: Object, required: true } });
 const emit = defineEmits(["zoom"]);
 const pictures = computed(() => {
+  if (props.lesson.image) return [{ image: props.lesson.image, title: props.lesson.name, alt: props.lesson.alt }];
   const steps = props.lesson.steps;
   const selected =
     steps.length > 3
@@ -27,11 +28,11 @@ const pictures = computed(() => {
         v-for="picture in pictures"
         :key="picture.image"
         @click="emit('zoom', { image: picture.image, title: picture.title })"
-        :aria-label="`放大${picture.title}遊戲畫面`"
+        :aria-label="`放大${picture.title}圖片`"
       >
         <img
           :src="picture.image"
-          :alt="`${picture.title}・遊戲實際介面（示範資料）`"
+          :alt="picture.alt || `${picture.title}・遊戲實際介面（示範資料）`"
           width="648"
           height="1152"
           loading="lazy"

@@ -3202,3 +3202,30 @@ details p {
 .snow-hero h1 span { color: #bce5f3; }
 #first-snow-rules .button { margin-top: 2rem; }
 @media (max-width: 700px) { .snow-portrait img { height: min(52vh, 430px); } }
+
+.guide-topic-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem 1.5rem;
+}
+.guide-topic-links section h2 {
+  font-size: 1rem;
+  color: #efd19f;
+  margin: 0 0 .5rem;
+}
+.guide-topic-links section div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .8rem;
+}
+.guide-topic-links section a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: .88rem;
+  text-underline-offset: .2em;
+}
+.guide-topic-links section a:hover, .guide-topic-links section a:focus-visible { text-decoration: underline; }
+.player-lesson-details { padding: 1rem; }
+.player-lesson-details h3 { margin: .9rem 0 .25rem; font-size: 1rem; }
+.player-lesson-details p { margin: 0; line-height: 1.7; }

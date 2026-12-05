@@ -1,7 +1,7 @@
 <script setup>
 import portrait from "../assets/brand/otonashi-main.png";
 import battle from "../assets/autumn/battle.webp";
-import party from "../assets/autumn/party.webp";
+import lineup from "../assets/guide/lineup.webp";
 import equipment from "../assets/guide/inventory.webp";
 import season from "../assets/first-snow/little-otonashi.webp";
 const props = defineProps({ gameUrl: String, discordUrl: String });
@@ -24,12 +24,12 @@ const features = [
     more: "了解裝備養成",
   },
   {
-    image: party,
-    label: "PARTY TOWER",
-    title: "想挑戰，就和隊友上塔。",
-    text: "2～5 人組隊，選好坦克、輸出與輔助，再由隊長出發。戰鬥自動接續，技能與用藥由你掌握。",
-    link: "#tower",
-    more: "了解組隊玩法",
+    image: lineup,
+    label: "COMPANIONS",
+    title: "帶艾妲守前排，一起打王。",
+    text: "到新手村邀請艾妲，在編隊把她放到前排。一起打怪升級後，替她配點、換裝和選技能。",
+    link: "#companions",
+    more: "了解夥伴培養與站位",
   },
 ];
 </script>
@@ -157,7 +157,7 @@ const features = [
       <a href="#guide"
         ><span class="eyebrow">HOW TO PLAY</span>
         <h3>基礎教學</h3>
-        <p>登入綁定、裝備強化與職業入門。</p>
+        <p>從第一把木劍到夥伴、寵物與世界王。</p>
         <span class="home-next-arrow" aria-hidden="true">↗</span></a
       ><a href="#updates"
         ><img
@@ -169,8 +169,8 @@ const features = [
         />
         <div>
           <span class="eyebrow">SEASON UPDATE</span>
-          <h3>新季預告 · 星願初雪</h3>
-          <p>查看新手卡包、夥伴繼承與公會委託。</p>
+          <h3>本季指南 · 星願初雪</h3>
+          <p>12 月 5 日 18:00（台灣時間）起開放登入。查看委託、抽券與換季繼承規則。</p>
         </div>
         <span class="home-next-arrow" aria-hidden="true">↗</span></a
       >

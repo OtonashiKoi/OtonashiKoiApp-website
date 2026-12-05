@@ -1,5 +1,8 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { playerLessons } from "../playerLessons";
+import guideRecipe from "../assets/guide/recipe-book.webp";
+import guideBellows from "../assets/guide/bellows.webp";
 import PictureGuide from "../components/PictureGuide.vue";
 import HomePage from "../components/HomePage.vue";
 import guideTutorialFight from "../assets/guide/tutorial-fight.webp";
@@ -45,11 +48,18 @@ const basicSections = [
   { id: "world", name: "地圖路線" },
   { id: "worldboss", name: "世界王" },
   { id: "jobs", name: "職業與轉職" },
-  { id: "tower", name: "組隊教學" },
+  { id: "tower", name: "爬塔開放狀態" },
   { id: "craft", name: "合成教學" },
   { id: "town", name: "城鎮與日常" },
+  ...playerLessons,
   { id: "faq", name: "常見問題" },
 ];
+const chapterGroups = [
+  { title: "剛進樂園", ids: ["account", "getting-started", "story", "companions", "potions"] },
+  { title: "想打贏下一區", ids: ["combat", "world", "equipment", "enhance", "jobs", "worldboss", "tower"] },
+  { title: "想培養與收集", ids: ["summon", "pets", "collection", "craft", "trade"] },
+  { title: "今天還能做什麼", ids: ["season-rewards", "idle", "town", "live-fish", "faq"] },
+].map(group => ({ ...group, chapters: group.ids.map(id => basicSections.find(chapter => chapter.id === id)) }));
 const updateSections = [
   { id: "season", name: "本季重點" },
   { id: "season-details", name: "改版內容" },
@@ -78,7 +88,7 @@ function syncPage() {
   activeChapter.value = basicSections.find((n) => n.id === hash)?.id || null;
   document.title = {
     home: "音無樂園官方網站｜星願初雪",
-    guide: "音無樂園｜基礎教學・綁定、裝備、強化與職業指南",
+    guide: "音無樂園｜玩家玩法指南・出戰、培養與每日獎勵",
     updates: "音無樂園｜星願初雪・新季指南",
     autumn: "音無樂園｜楓紅漸漸・上季回顧",
   }[activePage.value];
@@ -225,7 +235,7 @@ const lessons = {
   world: {
     name: "地圖路線",
     title: "挑適合自己的怪。",
-    warning: "1–10 → 10–20 → 20–30 → 30–40 → 40–50；完整路線在下方。",
+    warning: "Lv.10 陽光草原、Lv.20 古城、Lv.30 霧隱林地、Lv.40 高階區、Lv.50 月照雪山。",
     steps: [
       {
         title: "看地圖與怪物等級",
@@ -260,7 +270,7 @@ const lessons = {
       },
       {
         title: "確認費用與狀態",
-        text: "看生命、入場費、冷卻與可挑戰狀態。",
+        text: "入場前確認費用和冷卻。普攻先打隊中最前排，特殊招式依各招規則選目標。",
         image: guideBoss,
         mark: [49, 51],
       },
@@ -325,24 +335,24 @@ const lessons = {
   craft: {
     name: "合成教學",
     title: "放進爐裡，確認後製作。",
-    warning: "五份素材換一份成品。",
+    warning: "配方書會列出這一整批的材料、費用和成品數量。",
     steps: [
       {
         title: "選配方與份數",
-        text: "冒險手冊 → 合成；在配方書選數量。",
-        image: alchemy,
+        text: "到冒險手冊開啟合成，翻開配方書選成品與份數。",
+        image: guideRecipe,
         mark: [80, 27],
       },
       {
         title: "把素材放進爐中",
-        text: "點入或拖入素材，再攪拌。",
-        image: alchemy,
+        text: "點選發亮的材料，或把它拖到鍋口，依配方放齊。",
+        image: guideBellows,
         mark: [45, 48],
       },
       {
-        title: "確認材料與金幣",
-        text: "最後確認才消耗；目前公開配方必定成功。",
-        image: alchemy,
+        title: "按住鼓風囊",
+        text: "確認用量後按住鼓風囊 1.2 秒完成整批，提早放手就取消加熱。",
+        image: guideBellows,
         mark: [60, 65],
       },
     ],
@@ -590,14 +600,20 @@ const mapStages = [
   {
     lv: "30—39",
     name: "霧隱林地",
-    gear: "B 階裝備・一般塔",
-    text: "探索霧林的怪物與專屬卡片；30 等起能組隊挑戰一般塔，35 等起可準備二轉試煉。",
+    gear: "B 階裝備・二轉準備",
+    text: "探索霧林、收集區域怪物卡。角色 Lv.35 且一轉徽章 Lv.20 後，可準備二轉試煉。",
   },
   {
-    lv: "40—50",
+    lv: "40—49",
     name: "更深處的冒險",
-    gear: "A 階裝備・挑戰塔",
-    text: "古城深處、龍族之領、地獄火焰與鐵鳴礦城都在這裡。朝完整裝備、50 樓與世界王邁進。",
+    gear: "A 階裝備・世界王",
+    text: "古城深處、龍族之領、地獄火焰與鐵鳴礦城都在這裡。收集區域裝備，查看各世界王的前置討伐條件。",
+  },
+  {
+    lv: "50 起",
+    name: "月照雪山",
+    gear: "月痕雪裝",
+    text: "從出戰地圖進入月照雪山，查看目標怪物的戰利品。湊齊四件月痕雪裝可降低在雪山受到的物理與魔法傷害。",
   },
 ];
 const roleDetails = [
@@ -672,7 +688,7 @@ const faqs = [
   },
   {
     q: "星願召喚怎麼抽？重複夥伴有什麼用？",
-    a: "在冒險手冊開啟星願召喚。流星劃過後，星圖卡包會自動撕開。點卡面可逐張查看獎品，也能按「跳過・看全部」，一口氣看整批卡牌依序翻開。B 階是銀色、A 階是金色、S 階是彩虹色。開啟系統的減少動態效果時會直接顯示卡面。金幣夥伴池、寵物池各自收費，單抽 10 萬金幣，10＋1 抽 100 萬金幣。鑽石夥伴池五抽 1 鑽，10＋1 抽 2 鑽。標題旁的「召喚紀錄」可展開每筆獎品、碎片與贈抽，也能回看曾經開放的卡池。夥伴和寵物的保底依池分別累計，最晚第 60 抽獲得該池主打，提早抽中就重新計數。重複取得四星或五星夥伴時，獲得該角色的進階碎片 1 片，到夥伴的「強化 → 進階」拼入一塊立繪。四星每階 2 片、五星每階 1 片，六塊拼成完整立繪。第 2 階解鎖角色特性，第 4 階改變技能搭配，第 6 階完成核心能力。點立繪上的編號，可在解鎖前預覽每階效果。",
+    a: "在冒險手冊開啟星願召喚。流星劃過後，星圖卡包會自動撕開。點卡面可逐張查看獎品，也能按「跳過・看全部」，一口氣看整批卡牌依序翻開。B 階是銀色、A 階是金色、S 階是彩虹色。開啟系統的減少動態效果時會直接顯示卡面。金幣夥伴池、寵物池各自收費，單抽 10 萬金幣，10＋1 抽 100 萬金幣。鑽石夥伴池五抽 1 鑽，10＋1 抽 2 鑽。標題旁的「召喚紀錄」可展開每筆獎品、碎片與贈抽，也能回看曾經開放的卡池。夥伴和寵物的保底依池分別累計，最晚第 60 抽獲得該池主打，提早抽中就重新計數。重複取得召喚三星或五星夥伴時，獲得該角色的進階碎片 1 片，到夥伴的「強化 → 進階」拼入一塊立繪。三星每階 2 片、五星每階 1 片，六塊拼成完整立繪。第 2 階解鎖角色特性，第 4 階改變技能搭配，第 6 階完成核心能力。點立繪上的編號，可在解鎖前預覽每階效果。",
   },
   {
     q: "YouTube 綁定完成，但會員還沒有顯示？",
@@ -696,16 +712,16 @@ const faqs = [
     a: "是共同戰鬥。同區玩家一起推進怪物血量，也能吃到同區的既有光環。經驗與金幣由獎勵池分配，道具則由每位符合參戰資格的玩家獨立骰掉落。",
   },
   {
-    q: "爬塔選「輔助」就能補血嗎？",
-    a: "不會。輔助站位提升既有光環效果，不會另外賦予治療或護盾技能。需要補血時，仍要安排有相應能力的職業、裝備，或攜帶藥水。",
+    q: "本季可以組隊爬塔嗎？",
+    a: "本季爬塔暫停。想和朋友一起玩，可以選同一張一般地圖，或到已開放的世界王參與共鬥。",
   },
   {
     q: "組隊藥水哪裡取得？誰能使用？",
     a: "NPC 販售小回復藥，每瓶 40 金幣、回復 80 HP。五種戰鬥藥都能在鍊金工房製作，成品可依拍賣場資格交易。一般即時共鬥與世界王最多攜帶 10 瓶，預設 HP 降至 50% 時自動喝小藥。也可設定自動復活隊友。出戰前自動補購小藥預設關閉，開啟後金幣足夠才一次買齊缺額。",
   },
   {
-    q: "坦克倒下就結束嗎？爬塔會自動回血嗎？",
-    a: "全隊倒下才判定失敗。血量會帶入下一隻怪，不再每十樓自動回血；倒地者無法操作，需由存活隊友使用復活藥。失敗後可查看戰報與原因，重新回到組隊流程。",
+    q: "世界王放全體招式時，後排會受傷嗎？",
+    a: "會。只有普通攻擊依站位逐擊選人，全體攻擊仍會命中後排。例如赫鋼在同一回合先普攻再追加浮游兵裝，前排接普攻，後排仍會中兵裝。",
   },
   {
     q: "為什麼在舊地圖升級變慢？",
@@ -713,11 +729,11 @@ const faqs = [
   },
   {
     q: "合成會失敗嗎？放入素材就扣掉了嗎？",
-    a: "目前公開的寶石升階與屬性石轉換是必定成功。先放入素材、攪拌並查看確認內容，最後確認才會消耗素材與金幣。取消確認不會扣款；配方書會顯示當前可製作的上限。",
+    a: "目前公開的寶石升階與屬性石轉換是必定成功。在配方書查看整批用量，放齊素材後按住鼓風囊完成製作。提早放手會取消加熱；每批有 10% 機會大成功，成品加倍。",
   },
   {
     q: "稱號達成後去哪裡領？加成會自動生效嗎？",
-    a: "在任務的賽季分類領取，再到背包穿戴稱號。「楓紅漸漸」的經驗 +3%、金幣 +2% 需要實際穿戴才生效。各角色的稱號進度與領取分別計算。",
+    a: "本季在「任務 → 賽季」領取稱號，再到背包選擇穿戴。累積討伐 3,000 隻怪物可領「初雪引星人」，能跨季收藏，沒有額外能力加成。",
   },
   {
     q: "戰鬥特效可以關閉嗎？",
@@ -766,7 +782,7 @@ const faqs = [
     <div class="page-pane" v-show="activePage === 'updates'" data-page="updates">
       <section id="updates" class="hero snow-hero" aria-labelledby="snow-title">
         <div class="hero-copy">
-          <p class="eyebrow">新賽季準備中</p>
+          <p class="eyebrow">12 月 5 日 18:00 起開放登入（台灣時間）</p>
           <h1 id="snow-title">星願<span>初雪</span></h1>
           <p class="hero-subtitle">公會前落下第一場雪，<br />小音無捧著星光等你。</p>
           <div class="hero-actions">
@@ -783,10 +799,10 @@ const faqs = [
       </section>
       <section id="christmas-maidens" class="section season-section">
         <div class="section-heading"><h2>聖誕世界王・偷走禮物的大小姐</h2>
-          <p>12 月 5 日更新。登入後到「戰鬥 → 活動」挑戰，入場至台灣時間 12 月 31 日 23:59。一般玩家依賽季公告開放登入。</p></div>
+          <p>12 月 5 日更新。登入後到「戰鬥 → 活動」挑戰，入場至台灣時間 12 月 31 日 23:59。</p></div>
         <div class="updates-grid">
           <article><h3>初階・偷禮千金</h3><p>Lv.30 免費挑戰，日屬性 3，160 萬 HP。她會拋出禮物、甩出雙緞帶，再彈開盒蓋。半血後攻擊力提高，討伐可取得鍊金材料，擊敗後 15 分鐘重生。</p></article>
-          <article><h3>高階・午夜鈴姬</h3><p>Lv.40 起，每次 1,500 金幣。午夜鈴姬為日屬性 4。分頭擊破王冠、披風和銀鈴，合計 450 萬 HP。網頁即時共鬥中，總 HP 降到 70%、30% 時各鎖血一次，全場落下午夜禮物雨。隊伍在 15 秒內共收 15 份禮物，就能打斷下一次終鳴。石頭只計誤點。低於 25% 後，終鳴連響三次。高階及其貢獻寶箱可取得 11 種 S 武器（日 3～4）和 8 件 A 防具飾品（日 2～3）。擊敗後 30 分鐘重生。</p><p><strong>限定王卡・聖夜同心</strong>　高階討伐與午夜貢獻寶箱可取得午夜鈴姬卡。裝備後，出戰夥伴傷害、治療與施盾量各提高 25%，承傷降低 15%。夥伴命中讓主人下次命中增傷 30%；成功治療或施盾讓主人獲得最大 HP 10% 的護盾 6 秒，兩項各冷卻 8 秒。夥伴受擊或分攤後 HP 低於 40% 時，雙方減傷 25% 持續 5 秒，冷卻 20 秒。</p></article>
+          <article><h3>高階・午夜鈴姬</h3><p>Lv.40 起，每次 1,500 金幣。午夜鈴姬為日屬性 4。集中攻擊午夜鈴姬的本體。網頁即時共鬥中，總 HP 降到 70%、30% 時各鎖血一次，全場落下午夜禮物雨。隊伍在 15 秒內共收 15 份禮物，就能打斷下一次終鳴。石頭只計誤點。低於 25% 後，終鳴連響三次。高階及其貢獻寶箱可取得 11 種 S 武器（日 3～4）和 8 件 A 防具飾品（日 2～3）。擊敗後 30 分鐘重生。</p><p><strong>限定王卡・聖夜同心</strong>　高階討伐與午夜貢獻寶箱可取得午夜鈴姬卡。裝備後，出戰夥伴傷害、治療與施盾量各提高 25%，承傷降低 15%。夥伴命中讓主人下次命中增傷 30%；成功治療或施盾讓主人獲得最大 HP 10% 的護盾 6 秒，兩項各冷卻 8 秒。夥伴受擊或分攤後 HP 低於 40% 時，雙方減傷 25% 持續 5 秒，冷卻 20 秒。</p></article>
           <article><h3>把戰利品包成禮物</h3><p>兩階都能取得冬青緞帶與銀鈴碎片。在鍊金工房投入緞帶 ×3、碎片 ×2 及 100 金幣，可製成一個聖誕禮物箱。每箱抽一項：B 階強化寶石 ×2（30%）、聖夜熱可可（25%）、日屬性石（20%）、2,000 金幣（12%）、A 階強化寶石（8%）、午夜的聖誕明信片（5%）。</p><p>熱可可使接下來 10 分鐘的討伐金幣增加 10%，再次飲用可刷新時間。每個帳號限抽一張明信片，抽中後到背包打開明信片，點卡面閱讀製作人音無恋的寄語，再點卡背翻回正面。後續每箱按其他五項原權重抽一份。</p></article>
         </div>
       </section>
@@ -801,21 +817,21 @@ const faqs = [
       <section id="first-snow-rules" class="section season-section">
         <div class="section-heading"><h2>換季時，我的夥伴會怎樣？</h2></div>
         <div class="updates-grid">
-          <article><h3>五星保留突破，四星保留角色</h3><p>五星夥伴的碎片與突破階段會帶到下一季。四星保留已取得的角色與已解鎖的外觀，碎片與戰鬥突破歸零。兩種星級的夥伴都從 1 級重新培養，夥伴裝備也會重置。</p></article>
+          <article><h3>哪些夥伴養成能跨季？</h3><p>所有已取得的夥伴和已解鎖外觀都會保留，下季從 Lv.1 重新培養，裝備與配點重置。三星的碎片與突破戰力重置；四星世界王保留突破階數與效果，未使用的討伐碎片清空；五星保留碎片與突破效果。</p></article>
           <article><h3>金幣召喚</h3><p>單抽 10 萬金幣，十連 100 萬金幣，額外送一抽。金幣與鑽石夥伴池各自累積保底，進度可帶到下一季。</p></article>
           <article>
             <h3>新手卡包</h3>
             <p>在「星願召喚」選金幣的新手卡包。單抽 10 萬金幣，10＋1 抽 100 萬金幣。8 張主線 NPC 卡合計 53%，45 件 D 階武器、防具與飾品合計 47%。每抽獨立計算，沒有保底。</p>
           </article>
           <article><h3>寵物與圖鑑</h3><p>寵物使用金幣召喚，可抽到 D、C 品階。換季會清空持有的寵物，已登錄的寵物圖鑑會保留。</p></article>
-          <article><h3>公會的初雪委託</h3><p>新季將開放每日、每週與賽季委託。單季累計擊敗 3,000 隻怪物，可領取永久收藏稱號「初雪引星人」。</p></article>
+          <article><h3>公會的初雪委託</h3><p>開季後可在「任務」接著完成每日、每週與賽季委託。單季累計擊敗 3,000 隻怪物，可領取永久收藏稱號「初雪引星人」。</p></article>
           <article id="first-snow-pass">
             <h3>初雪通行證與專池抽券</h3>
             <p>每 250 點升一級，最高 30 級。達到下列等級，即可在通行證領取對應卡池的抽券，每級一張。</p>
             <p><strong>普通軌 · 單抽券</strong><br />5 級新手卡包、15 級寵物、25 級夥伴。</p>
-            <p><strong>進階軌 · 十連券</strong><br />10 級新手卡包、20 級寵物、30 級夥伴。進階軌用 5 鑽開通，這三級另各領回 1 鑽。</p>
+            <p><strong>進階軌 · 十連券</strong><br />10 級新手卡包、20 級寵物、30 級夥伴。進階軌用 5 鑽開通。普通軌滿級另有樂園星願券・十抽，進階軌第 5、10、20、30 級也各有一張。</p>
             <p>到「星願召喚」選券面指定的金幣卡池，用一張券即可單抽或十連。十連沿用原池 10＋1 規則，一次共 11 抽。</p>
-            <p>請在初雪賽季開放期間領獎並用完抽券。休季後停止領取與兌換，未用的券會隨換季重置。</p>
+            <p>金幣專池券請在當季使用；樂園星願券可跨季收藏，於開季期間在鑽石夥伴池使用。</p>
           </article>
         </div>
         <a class="button subtle" href="#autumn-review">回顧上季「楓紅漸漸」 →</a>
@@ -1260,7 +1276,7 @@ const faqs = [
         <div>
           <p class="eyebrow">ADVENTURER'S HANDBOOK</p>
           <h1>基礎教學</h1>
-          <p class="guide-lead">登入、穿裝、強化、轉職與地圖挑戰。</p>
+          <p class="guide-lead">第一次玩，從登入、拿木劍、邀請艾妲開始。已有角色，可以直接找今天想做的事。</p>
           <div class="hero-actions">
             <a class="button primary" href="#account">從登入開始 ↓</a
             ><a class="button subtle" href="#updates">查看新季指南 →</a>
@@ -1275,12 +1291,10 @@ const faqs = [
           /><span>歡迎回來。<br />這次，想了解哪一個系統？</span>
         </div>
         <nav class="guide-topic-links" aria-label="基礎教學章節">
-          <a v-for="(n, i) in basicSections" :key="n.id" :href="`#${n.id}`">
-            <div>
-              <span>{{ String(i + 1).padStart(2, "0") }}</span
-              >{{ n.name }}<b aria-hidden="true">↗</b>
-            </div></a
-          >
+          <section v-for="group in chapterGroups" :key="group.title">
+            <h2>{{ group.title }}</h2>
+            <div><a v-for="chapter in group.chapters" :key="chapter.id" :href="`#${chapter.id}`">{{ chapter.name }}</a></div>
+          </section>
         </nav>
       </section>
 
@@ -1699,19 +1713,15 @@ const faqs = [
                   符合參戰資格的人，各自獲得一般道具掉落判定。有人沒骰到，不會影響其他人的機會；單人的基礎掉率不因多一位隊友而被平分。
                 </p>
                 <p>
-                  經驗與金幣來自整場獎勵池，再依規則分配。多人加成擴大的是整體經驗池，不代表每人都拿到同樣倍數的完整獎勵。
+                  一般怪的金幣由符合資格的玩家均分。經驗依參戰人數計算每人份額，再套用角色加成、區域衰減等修正。
                 </p>
                 <details>
                   <summary>想看更清楚的多人經驗例子？</summary>
                   <p>
-                    3／4／5 人的整體經驗池為單人基準的 1.6／1.9／2.2
-                    倍，再平均分配。以基礎 1,000 EXP、3 位合資格玩家為例：整體為
-                    1,600，每人約 533
-                    EXP；角色加成、區域衰減與取整會影響最後數字。
+                    以單隻怪物的基礎經驗 1,000 為例，兩人共鬥每人 800，三人每人 850，四人每人 900，五人每人 950，六人以上每人 1,000。這是個人加成前的數字。
                   </p>
                   <p>
-                    怪物血量會隨有效參戰人數提高，最多以 5 人計算至 2.8
-                    倍；再多人也不繼續追加血量。
+                    怪物血量由怪物種類與該批隻數決定，中途有人加入時不會增加血量。
                   </p>
                 </details>
                 <h3>看得懂每一次出手</h3>
@@ -1954,7 +1964,7 @@ const faqs = [
                 <h3>配點的第一步，應該有感。</h3>
                 <p>
                   攻擊主屬性採用前期效果明顯、後期逐漸遞減的曲線。AGI
-                  影響出手速度；爬塔以行動條累積判定，快的角色能比其他人多出手，怪物也同樣參與。
+                  會影響出手速度。想在前排幫隊友扛傷時，也要兼顧防具與生命。
                 </p>
               </div>
             </div>
@@ -1964,12 +1974,13 @@ const faqs = [
         <section id="tower" class="guide-card visual-guide-section">
           <div class="section-heading">
             <p class="eyebrow">ADVENTURER'S HANDBOOK</p>
-            <h2>組隊爬塔</h2>
+            <h2>組隊爬塔（暫停開放）</h2>
           </div>
-          <PictureGuide :lesson="lessonFor('tower')" @zoom="openImage" />
+          <p>本季爬塔暫停開放。想和朋友一起玩，可到同一張一般地圖打怪，或加入已開放的世界王討伐。</p>
+          <a class="home-text-link" href="#worldboss">查看世界王入場條件 ↗</a>
           <details class="reference-details">
             <summary>
-              查看完整組隊教學說明 <span aria-hidden="true">＋</span>
+              查看歷季爬塔規則 <span aria-hidden="true">＋</span>
             </summary>
             <div class="reference-content tower-section">
               <div class="section-heading">
@@ -2078,12 +2089,12 @@ const faqs = [
               <div class="craft-visual">
                 <button
                   class="screenshot"
-                  @click="openImage(gallery[2])"
+                  @click="openImage({ image: guideBellows, title: '鍊金工房的鼓風囊' })"
                   aria-label="放大鍊金工房畫面"
                 >
                   <img
-                    :src="alchemy"
-                    alt="鍊金工房中的鍊金師、配方書與素材爐"
+                    :src="guideBellows"
+                    alt="選好配方及份數後，按住爐邊的鼓風囊加熱"
                     width="648"
                     height="1230"
                     loading="lazy"
@@ -2116,11 +2127,11 @@ const faqs = [
                   </article>
                 </div>
                 <p>
-                  從冒險手冊進入「合成」，選配方和份數，把材料點入或拖入鍊金爐，再攪拌並確認。單次最多
+                  從冒險手冊進入「合成」，選配方和份數，把材料點入或拖入鍊金爐，再按住鼓風囊 1.2 秒。單次最多
                   99 份，可用 ＋10／MAX 快速調整，仍受材料與金幣上限限制。
                 </p>
                 <p class="fine-print">
-                  最後確認才消耗材料與金幣。現階段配方不含 S
+                  每批有 10% 機會大成功，成品加倍。現階段配方不含 S
                   級寶石升階，也不包含裝備直接合成。
                 </p>
               </div>
@@ -2179,6 +2190,20 @@ const faqs = [
                   </p>
                   <a href="#first-snow-pass">查看初雪抽券的等級與卡池 →</a>
                 </article>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section v-for="lesson in playerLessons" :id="lesson.id" :key="lesson.id" class="guide-card visual-guide-section">
+          <div class="section-heading"><h2>{{ lesson.name }}</h2></div>
+          <PictureGuide :lesson="lesson" @zoom="openImage" />
+          <a v-if="lesson.link" class="button subtle" :href="lesson.link" target="_blank" rel="noopener noreferrer">{{ lesson.linkText }}</a>
+          <details class="reference-details">
+            <summary>查看{{ lesson.name }}說明 <span aria-hidden="true">＋</span></summary>
+            <div class="reference-content player-lesson-details">
+              <div v-for="[question, answer] in lesson.more" :key="question">
+                <h3>{{ question }}</h3><p>{{ answer }}</p>
               </div>
             </div>
           </details>
@@ -2246,7 +2271,7 @@ const faqs = [
       ><a href="#faq">常見問題</a>
     </div>
     <p>
-      本頁核對更新：2026.11.17<br />數值、開放狀態與調整公告以遊戲內及官方社群最新內容為準。
+      本頁核對更新：2026.12.05<br />數值、開放狀態與調整公告以遊戲內及官方社群最新內容為準。
     </p>
     <small>© 2026 音無樂園 Otonashi Koi</small>
   </footer>
