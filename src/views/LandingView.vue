@@ -776,6 +776,11 @@ const faqs = [
         </div>
         <div class="snow-portrait"><img :src="snowCover" alt="小音無披著紅斗篷，在飄雪的木欄前捧起一顆發光的星星" width="900" height="1440" /></div>
       </section>
+      <section class="section season-section">
+        <div class="section-heading"><h2>12 月 5 日・世界王夥伴專武</h2>
+          <p>九種世界王寶箱各加入對應的 D 至 S 階專武，每箱從同一獎池抽一份。從玩家背包交付給夥伴，穿戴或備用裝都可在裝備頁強化。</p></div>
+        <a class="button subtle" href="#worldboss">查看各箱的專武</a>
+      </section>
       <section id="christmas-maidens" class="section season-section">
         <div class="section-heading"><h2>聖誕世界王・偷走禮物的大小姐</h2>
           <p>12 月 5 日更新。登入後到「戰鬥 → 活動」挑戰，入場至台灣時間 12 月 31 日 23:59。一般玩家依賽季公告開放登入。</p></div>
@@ -913,7 +918,6 @@ const faqs = [
           </p>
         </div>
         <article class="season-change-list" aria-label="星願召喚與夥伴">
-          <article><span>12/05</span><div><h3>世界王夥伴專武</h3><p>九種世界王寶箱各加入對應的 D 至 S 階專武，每箱從同一獎池抽一份。從玩家背包交付給夥伴，穿戴或備用裝都可在裝備頁強化。</p></div></article>
           <article><span>12/05</span><div><h3>夥伴前中後排</h3><p>一般區普通攻擊由最前排的存活成員承受。編隊時可查看自己和夥伴的接招順序，也可調整同排夥伴的優先順序。</p></div></article>
           <article>
             <span>11/25</span>
