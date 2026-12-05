@@ -786,6 +786,10 @@ const faqs = [
         </div>
       </section>
       <section class="section season-section">
+        <div class="section-heading"><h2>12 月 5 日・怪物傷害調整</h2>
+          <p>所有怪物的普攻、技能與持續傷害提高至原本的 1.3 倍。原本造成 100 點的攻擊現在造成 130 點，再由護盾吸收。夥伴接招時也使用這個倍率。</p></div>
+      </section>
+      <section class="section season-section">
         <div class="section-heading"><h2>12 月 2 日・單人遇敵調整</h2>
           <p>草叢、起始草原、陽光草原與古城已停用自動陪練。單人打完一批後，下一批普通怪有 80% 機率只出現 1 隻，15% 出現 2 隻，5% 出現 3 隻。</p></div>
       </section>
