@@ -9,7 +9,7 @@ import guideTutorialFight from "../assets/guide/tutorial-fight.webp";
 import guideTutorialSword from "../assets/guide/tutorial-sword.webp";
 import guideLogin from "../assets/guide/login.webp";
 import guideBag from "../assets/guide/bag.webp";
-import guideEquipment from "../assets/guide/inventory.webp";
+import guideEquipment from "../assets/first-snow/home-equipment.webp";
 import guideItem from "../assets/guide/item.webp";
 import guideEnhance from "../assets/guide/enhance.webp";
 import guideSocket from "../assets/guide/socket.webp";
@@ -18,6 +18,8 @@ import guideBindings from "../assets/guide/bindings.webp";
 import guideCode from "../assets/guide/youtube-code.webp";
 import guideZones from "../assets/guide/battle.webp";
 import guideZone from "../assets/guide/zone.webp";
+import currentBattle from "../assets/first-snow/home-battle.webp";
+import guideBossList from "../assets/guide/boss-list.webp";
 import guideBoss from "../assets/guide/boss-detail.webp";
 import guideJobs from "../assets/guide/jobs.webp";
 import guideQuests from "../assets/guide/quests.webp";
@@ -25,6 +27,8 @@ import guideHandbook from "../assets/guide/handbook.webp";
 import guideLobby from "../assets/guide/lobby.webp";
 import receptionist from "../assets/guide/receptionist.webp";
 import snowCover from "../assets/first-snow/little-otonashi.webp";
+import autumnZone from "../assets/autumn/zone.webp";
+import autumnHandbook from "../assets/autumn/handbook.webp";
 import hero from "../assets/autumn/season-character.webp";
 import battle from "../assets/autumn/battle.webp";
 import party from "../assets/autumn/party.webp";
@@ -71,7 +75,7 @@ function pageForHash(hash) {
   if (homeSections.includes(hash) || !hash) return "home";
   if (["guide", ...basicSections.map((n) => n.id)].includes(hash))
     return "guide";
-  if (["updates", "first-snow-rules", "first-snow-pass", "christmas-maidens"].includes(hash)) return "updates";
+  if (["updates", "first-snow-rules", "first-snow-pass"].includes(hash)) return "updates";
   if (["autumn-review", ...updateSections.map((n) => n.id)].includes(hash)) return "autumn";
   return "home";
 }
@@ -83,6 +87,7 @@ const chapterIndex = computed(() =>
   basicSections.findIndex((n) => n.id === activeChapter.value),
 );
 function syncPage() {
+  if (location.hash === "#christmas-maidens") history.replaceState(history.state, "", "#updates");
   const hash = location.hash.slice(1);
   if (hash !== "main") activePage.value = pageForHash(hash);
   activeChapter.value = basicSections.find((n) => n.id === hash)?.id || null;
@@ -116,14 +121,14 @@ const lessons = {
         mark: [48, 76],
       },
       {
-        title: "打開帳號與直播",
-        text: "冒險手冊 → 設定 → 帳號與直播。",
+        title: "打開帳號綁定",
+        text: "冒險手冊 → 設定 → 帳號綁定。",
         image: guideSettings,
         mark: [72, 32],
       },
       {
         title: "選要綁定的平台",
-        text: "Twitch 完成授權；YouTube 取得聊天室綁定碼。",
+        text: "點「建立 Twitch 連線」完成授權，或點「建立 YouTube 連線」取得聊天室綁定碼。",
         image: guideBindings,
         mark: [52, 65],
       },
@@ -189,7 +194,7 @@ const lessons = {
     steps: [
       {
         title: "點寶石強化",
-        text: "裝備詳情 → 寶石強化。",
+        text: "打開裝備詳情，點「強化」。",
         image: guideItem,
         mark: [50, 58.5],
       },
@@ -221,13 +226,13 @@ const lessons = {
       {
         title: "共同推進血量",
         text: "共同攻擊這隻怪，戰鬥畫面看生命與特效。",
-        image: battle,
+        image: currentBattle,
         mark: [45, 44],
       },
       {
         title: "各自領自己的掉落",
         text: "經驗與金幣依獎勵池分配，道具各自骰。",
-        image: battle,
+        image: currentBattle,
         mark: [45, 66],
       },
     ],
@@ -265,7 +270,7 @@ const lessons = {
       {
         title: "出戰切世界王",
         text: "選目前開放、已解鎖的世界王。出戰夥伴會隨你進場。",
-        image: guideBoss,
+        image: guideBossList,
         mark: [26, 11],
       },
       {
@@ -792,30 +797,8 @@ const faqs = [
         </div>
         <div class="snow-portrait"><img :src="snowCover" alt="小音無披著紅斗篷，在飄雪的木欄前捧起一顆發光的星星" width="900" height="1440" /></div>
       </section>
-      <section class="section season-section">
-        <div class="section-heading"><h2>12 月 5 日・世界王夥伴專武</h2>
-          <p>八種世界王寶箱各有對應的 D 至 S 階專武，每箱從同一獎池抽一份。聖誕初階的偷禮貢獻寶箱只出鍊金材料。從玩家背包交付給夥伴，穿戴或備用裝都可在裝備頁強化。</p></div>
-        <a class="button subtle" href="#worldboss">查看各箱的專武</a>
-      </section>
-      <section id="christmas-maidens" class="section season-section">
-        <div class="section-heading"><h2>聖誕世界王・偷走禮物的大小姐</h2>
-          <p>12 月 5 日更新。登入後到「戰鬥 → 活動」挑戰，入場至台灣時間 12 月 31 日 23:59。</p></div>
-        <div class="updates-grid">
-          <article><h3>初階・偷禮千金</h3><p>Lv.30 免費挑戰，日屬性 3，160 萬 HP。她會拋出禮物、甩出雙緞帶，再彈開盒蓋。半血後攻擊力提高，討伐可取得鍊金材料，擊敗後 15 分鐘重生。</p></article>
-          <article><h3>高階・午夜鈴姬</h3><p>Lv.40 起，每次 1,500 金幣。午夜鈴姬為日屬性 4。集中攻擊午夜鈴姬的本體。網頁即時共鬥中，總 HP 降到 70%、30% 時各鎖血一次，全場落下午夜禮物雨。隊伍在 15 秒內共收 15 份禮物，就能打斷下一次終鳴。石頭只計誤點。低於 25% 後，終鳴連響三次。高階及其貢獻寶箱可取得 11 種 S 武器（日 3～4）和 8 件 A 防具飾品（日 2～3）。擊敗後 30 分鐘重生。</p><p><strong>限定王卡・聖夜同心</strong>　高階討伐與午夜貢獻寶箱可取得午夜鈴姬卡。裝備後，出戰夥伴傷害、治療與施盾量各提高 25%，承傷降低 15%。夥伴命中讓主人下次命中增傷 30%；成功治療或施盾讓主人獲得最大 HP 10% 的護盾 6 秒，兩項各冷卻 8 秒。夥伴受擊或分攤後 HP 低於 40% 時，雙方減傷 25% 持續 5 秒，冷卻 20 秒。</p></article>
-          <article><h3>把戰利品包成禮物</h3><p>兩階都能取得冬青緞帶與銀鈴碎片。在鍊金工房投入緞帶 ×3、碎片 ×2 及 100 金幣，可製成一個聖誕禮物箱。每箱抽一項：B 階強化寶石 ×2（30%）、聖夜熱可可（25%）、日屬性石（20%）、2,000 金幣（12%）、A 階強化寶石（8%）、午夜的聖誕明信片（5%）。</p><p>熱可可使接下來 10 分鐘的討伐金幣增加 10%，再次飲用可刷新時間。每個帳號限抽一張明信片，抽中後到背包打開明信片，點卡面閱讀製作人音無恋的寄語，再點卡背翻回正面。後續每箱按其他五項原權重抽一份。</p></article>
-        </div>
-      </section>
-      <section class="section season-section">
-        <div class="section-heading"><h2>12 月 5 日・怪物傷害調整</h2>
-          <p>所有怪物的普攻、技能與持續傷害提高至原本的 1.3 倍。原本造成 100 點的攻擊現在造成 130 點，再由護盾吸收。夥伴接招時也使用這個倍率。</p></div>
-      </section>
-      <section class="section season-section">
-        <div class="section-heading"><h2>12 月 2 日・單人遇敵調整</h2>
-          <p>草叢、起始草原、陽光草原與古城已停用自動陪練。單人打完一批後，下一批普通怪有 80% 機率只出現 1 隻，15% 出現 2 隻，5% 出現 3 隻。</p></div>
-      </section>
       <section id="first-snow-rules" class="section season-section">
-        <div class="section-heading"><h2>換季時，我的夥伴會怎樣？</h2></div>
+        <div class="section-heading"><h2>換季保留項目與本季獎勵</h2></div>
         <div class="updates-grid">
           <article><h3>哪些夥伴養成能跨季？</h3><p>所有已取得的夥伴和已解鎖外觀都會保留，下季從 Lv.1 重新培養，裝備與配點重置。三星的碎片與突破戰力重置；四星世界王保留突破階數與效果，未使用的討伐碎片清空；五星保留碎片與突破效果。</p></article>
           <article><h3>金幣召喚</h3><p>單抽 10 萬金幣，十連 100 萬金幣，額外送一抽。金幣與鑽石夥伴池各自累積保底，進度可帶到下一季。</p></article>
@@ -1063,11 +1046,11 @@ const faqs = [
               <h3>養成節奏：配點、地圖與區域掉落</h3>
               <button
                 class="update-picture"
-                @click="openImage({ image: guideZone, title: '本季更新' })"
+                @click="openImage({ image: autumnZone, title: '本季更新' })"
                 aria-label="放大本季更新遊戲圖片"
               >
                 <img
-                  :src="guideZone"
+                  :src="autumnZone"
                   alt="本季更新遊戲示範"
                   width="480"
                   height="180"
@@ -1097,11 +1080,11 @@ const faqs = [
               <h3>冒險手冊與戰鬥畫面更新</h3>
               <button
                 class="update-picture"
-                @click="openImage({ image: guideHandbook, title: '本季更新' })"
+                @click="openImage({ image: autumnHandbook, title: '本季更新' })"
                 aria-label="放大本季更新遊戲圖片"
               >
                 <img
-                  :src="guideHandbook"
+                  :src="autumnHandbook"
                   alt="本季更新遊戲示範"
                   width="480"
                   height="180"
@@ -1345,7 +1328,7 @@ const faqs = [
                 <article>
                   <h3>Twitch：以授權視窗綁定</h3>
                   <ol class="instruction-list">
-                    <li>進入「設定 → 帳號與直播」，找到 Twitch 綁定區。</li>
+                    <li>進入「設定 → 帳號綁定」，找到 Twitch 綁定區。</li>
                     <li>按綁定，登入你的 Twitch 帳號並完成授權。</li>
                     <li>授權完成後回到設定，確認顯示「已綁定」及正確帳號。</li>
                     <li>
@@ -1362,7 +1345,7 @@ const faqs = [
                 <ol class="binding-flow">
                   <li>
                     <b>取得綁定碼</b>
-                    <p>設定裡選 YouTube，閱讀說明後取得綁定碼。</p>
+                    <p>在「帳號綁定」點「建立 YouTube 連線」，閱讀說明後點「沿用聊天室綁定碼」。</p>
                   </li>
                   <li>
                     <b>複製完整指令</b>

@@ -1,9 +1,9 @@
-import lineup from "./assets/guide/lineup.webp";
-import ticket from "./assets/guide/wish-ticket.webp";
-import pets from "./assets/guide/pet-house.webp";
+import lineup from "./assets/first-snow/home-formation.webp";
+import ticket from "./assets/guide/summon.webp";
+import pets from "./assets/guide/hatch.webp";
 import codex from "./assets/guide/codex.webp";
-import bag from "./assets/guide/bag.webp";
-import zones from "./assets/guide/battle.webp";
+import bag from "./assets/guide/potions.webp";
+import zones from "./assets/guide/idle.webp";
 import market from "./assets/guide/market.webp";
 import pass from "./assets/guide/season-pass.webp";
 import fish from "./assets/guide/fish-tank.webp";
@@ -26,7 +26,7 @@ export const playerLessons = [
     ],
   },
   {
-    id: "summon", name: "星願召喚與抽券", image: ticket, alt: "可在鑽石夥伴池使用的樂園星願券・五抽",
+    id: "summon", name: "星願召喚與抽券", image: ticket, alt: "星願召喚的卡池頁籤、單抽與十連抽按鈕",
     steps: [
       ["先選想拿的獎品", "到「星願召喚」選卡池。想找夥伴選夥伴池，想養寵物選寵物池，新手卡包能開到主線 NPC 卡或 D 階裝備。"],
       ["看清抽數與花費", "金幣單抽 10 萬、10＋1 抽 100 萬。鑽石夥伴池 5 抽用 1 鑽、10＋1 抽用 2 鑽，也可使用券面指定的抽券。"],
@@ -39,7 +39,7 @@ export const playerLessons = [
     ],
   },
   {
-    id: "pets", name: "寵物孵化與採集", image: pets, alt: "冒險手冊裡的寵物屋場景",
+    id: "pets", name: "寵物孵化與採集", image: pets, alt: "寵物頁的孵化分頁",
     steps: [
       ["選蛋放入孵化", "從怪物掉落或拍賣場取得寵物蛋，在「寵物 → 孵化」選一顆放入。"],
       ["餵用不到的裝備", "選裝備看預計增加的孵化進度，累積 800 點就會孵出來。只用 D 階裝備需要 20 件，餵之前先鎖好要留的裝備。"],
@@ -48,7 +48,7 @@ export const playerLessons = [
     more: [["餓了怎麼辦？", "餵成寵可以補飽食。飽食用完會停止採集，先餵食就能領取先前累積的物品。"], ["為什麼要孵不同的蛋？", "家族決定可能孵出的品種。親自孵出新品種或新位階會登錄寵物圖鑑，累計分數可解鎖採集與能力加成。"]],
   },
   {
-    id: "collection", name: "圖鑑與卡片收藏", image: codex, alt: "冒險手冊的圖鑑書冊",
+    id: "collection", name: "圖鑑與卡片收藏", image: codex, alt: "冒險圖鑑的怪物、寵物與卡片分頁",
     steps: [
       ["找下一個要刷的目標", "打開「冒險圖鑑」，在怪物頁按地區翻閱，點已發現的怪物，看擊殺進度和對牠的傷害加成。"],
       ["收卡後查看效果", "打怪取得怪物卡，或從新手卡包取得主線 NPC 卡。到「卡片」點開已收錄的卡，查看能力與效果。"],
@@ -57,7 +57,7 @@ export const playerLessons = [
     more: [["收集和裝備有什麼差別？", "收藏張數用來解鎖圖鑑獎勵；想帶卡片效果出戰，要到背包把卡裝進對應欄位。"], ["先達到哪個目標？", "收集 10 張卡可領 8,000 金幣。也可先完成一個地區，該區每張卡折算 1,000 金幣，集滿後一次領取。"]],
   },
   {
-    id: "potions", name: "戰鬥藥水與自動補血", image: bag, alt: "遊戲背包與消耗品欄位",
+    id: "potions", name: "戰鬥藥水與自動補血", image: bag, alt: "背包的攜帶藥水設定",
     steps: [
       ["出發前裝藥", "打開「背包 → 攜帶藥水」，選藥和瓶數。每季起步有 5 瓶自用小回復藥。"],
       ["決定何時喝", "怪物連擊每一下都會檢查血量。預設剩 50% 以下且還活著，就會在下一擊前喝小藥；喝完要等 10 秒才能再喝。你可以自己調整門檻和藥水種類。"],
@@ -66,7 +66,7 @@ export const playerLessons = [
     more: [["怎麼選配方？", "小回復藥每份用 1 顆 D 階強化石和 10 金幣，可做 2 瓶。高階回復藥和復活藥的材料、費用與產量，可在配方書先看清楚。"]],
   },
   {
-    id: "idle", name: "離線掛機", image: zones, alt: "出戰頁面的地圖選單",
+    id: "idle", name: "離線掛機", image: zones, alt: "出戰頁面的掛機分頁與收益規則",
     steps: [
       ["選擇掛機區", "打開「出戰 → 掛機」，挑一個已解鎖、適合目前等級的一般區域，再開始掛機。"],
       ["離開也會累積", "滿 5 分鐘可領金幣和經驗，單次最多累積 12 小時。想刷裝備、怪物卡或討伐碎片，請到出戰地圖打怪。"],
@@ -75,7 +75,7 @@ export const playerLessons = [
     more: [["選哪一區有影響嗎？", "掛機開始時會依區域與角色等級記錄收益。角色等級超出區域適合範圍時，經驗可能衰減。"]],
   },
   {
-    id: "trade", name: "商店與拍賣場", image: market, alt: "冒險手冊的拍賣市場景",
+    id: "trade", name: "商店與拍賣場", image: market, alt: "拍賣行的市場、我的上架與交易歷史入口",
     steps: [
       ["買固定補給", "到「商店」點商品，先看用途、售價與所需資格，再選數量購買。"],
       ["向玩家找材料", "到「拍賣場」搜尋道具，點開上架物查看品階、數量和價格。找世界王碎片時，要核對夥伴名字。"],
@@ -84,7 +84,7 @@ export const playerLessons = [
     more: [["會員俸祿能領哪一份？", "打開商店會依你目前在 Discord 的最高會員身分組顯示資格，購買時會重新確認。換階後可以重開商店查看，本月已領的紀錄會保留。"], ["哪件裝備該留下？", "先比較自己與夥伴的主手種類，再決定穿戴、交付、交易或餵寵。重要裝備可以先鎖定。"]],
   },
   {
-    id: "season-rewards", name: "簽到、委託與通行證", image: pass, alt: "冒險手冊裡的賽季通行證場景",
+    id: "season-rewards", name: "簽到、委託與通行證", image: pass, alt: "通行證的普通與高級獎勵欄",
     steps: [
       ["登入先看五日簽到", "在首頁打開「五日簽到」，點當日獎品領抽券。每天按台灣日期領一次，漏一天會從下一份接著領。"],
       ["挑今天做得到的委託", "到「任務」看每日、每週與賽季目標。每日滿 30、50、80、100 分可分段領獎，100 分能領一張樂園星願券・五抽。"],
@@ -93,7 +93,7 @@ export const playerLessons = [
     more: [["一週和一季能拿什麼？", "完成五項初雪週任務，可領樂園星願券・十抽。本季累積討伐 3,000 次可領永久稱號「初雪引星人」，參與擊敗高階午夜鈴姬 10 場可領「聖夜聽鈴人」。"], ["抽券去哪裡用？", "普通軌 5、15、25 級依序有新手卡包、寵物、夥伴的金幣單抽券；進階軌 10、20、30 級各有對應十連券。在「星願召喚」選券面指定的池即可使用。"]],
   },
   {
-    id: "story", name: "劇情與章節獎勵", image: stories, alt: "冒險手冊裡的故事圖書館",
+    id: "story", name: "劇情與章節獎勵", image: stories, alt: "主線劇情的章節選單",
     steps: [
       ["選一個已開放的章節", "從冒險手冊進入劇情，查看章節條件。想先找第一位夥伴，也能直接點底部帶鎖的「夥伴」進入村口。"],
       ["走完對話和選項", "點畫面推進對話，遇到選項就選擇回應，最後點「完成章節」。"],
@@ -102,7 +102,7 @@ export const playerLessons = [
     more: [["收到夥伴後去哪裡？", "有空位時，新夥伴直接出戰；滿編時會在倉庫待命。可到「夥伴編隊」調整。"]],
   },
   {
-    id: "live-fish", link: "https://otonashikoi.org/static/live-coins/index.html", linkText: "前往直播金幣兌換所 ↗", name: "直播魚缸與直播金幣", image: fish, alt: "直播金幣兌換所的水族窗",
+    id: "live-fish", link: "https://otonashikoi.org/static/live-coins/index.html", linkText: "前往直播金幣兌換所 ↗", name: "直播魚缸與直播金幣", image: fish, alt: "直播金幣兌換所的商品與聊天室登入入口",
     steps: [
       ["到直播聊天室留言", "在音無恋的 YouTube 或 Twitch 直播聊天室發言，讓你的小魚進入魚缸。"],
       ["跟魚群一起打怪", "魚群擊敗怪物時，每條參與的小魚各得 1 枚直播金幣；直播中連續待在缸內，每滿 5 分鐘再得 1 枚。"],
