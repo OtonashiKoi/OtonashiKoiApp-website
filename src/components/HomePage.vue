@@ -1,14 +1,15 @@
 <script setup>
 import portrait from "../assets/brand/otonashi-main.png";
-import battle from "../assets/autumn/battle.webp";
-import lineup from "../assets/guide/lineup.webp";
-import equipment from "../assets/guide/inventory.webp";
+import battle from "../assets/first-snow/home-battle.webp";
+import lineup from "../assets/first-snow/home-formation.webp";
+import equipment from "../assets/first-snow/home-equipment.webp";
 import season from "../assets/first-snow/little-otonashi.webp";
 const props = defineProps({ gameUrl: String, discordUrl: String });
 const emit = defineEmits(["zoom"]);
 const features = [
   {
     image: battle,
+    alt: "古城共鬥戰鬥畫面，古城弓手血量、夥伴與戰鬥操作",
     label: "CO-OP ADVENTURE",
     title: "平常一起刷，各自收穫。",
     text: "在同一張地圖共鬥，共享光環與怪物血量。道具每個人各自骰，經驗與金幣依參戰人數分配。",
@@ -17,6 +18,7 @@ const features = [
   },
   {
     image: equipment,
+    alt: "角色資料頁，顯示元素師的裝備欄與戰鬥能力",
     label: "BUILD YOUR CHARACTER",
     title: "從一件裝備，養出你的職業。",
     text: "升級配點、穿裝、強化與鑲嵌，再挑戰轉職。收集怪物卡與寵物，搭配自己的戰鬥方式。",
@@ -25,6 +27,7 @@ const features = [
   },
   {
     image: lineup,
+    alt: "夥伴編隊頁，艾妲出戰並站在前排",
     label: "COMPANIONS",
     title: "帶艾妲守前排，一起打王。",
     text: "到新手村邀請艾妲，在編隊把她放到前排。一起打怪升級後，替她配點、換裝和選技能。",
@@ -92,9 +95,9 @@ const features = [
         >
           <img
             :src="feature.image"
-            :alt="`${feature.title}・實際遊戲介面（示範資料）`"
-            width="648"
-            height="1152"
+            :alt="feature.alt"
+            width="780"
+            height="1688"
             loading="lazy"
           /><span aria-hidden="true">＋</span>
         </button>
